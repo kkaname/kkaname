@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets"
@@ -59,19 +59,8 @@ def save_loop(name: str, frames: list[Image.Image]) -> None:
 
 
 def hero() -> None:
-    # A deliberate subject mask keeps the bright sea and sky out of the portrait.
-    source = Image.open(OUT / "avatar-source.jpg").convert("RGB").resize((406, 406))
-    subject = Image.new("L", source.size)
-    silhouette = [
-        (29, 406), (64, 341), (92, 288), (129, 244), (146, 213),
-        (114, 179), (96, 138), (96, 97), (110, 55), (137, 27),
-        (180, 13), (225, 14), (279, 36), (312, 75), (307, 107),
-        (292, 124), (294, 146), (307, 166), (291, 179),
-        (276, 190), (253, 214), (243, 250), (254, 406),
-    ]
-    ImageDraw.Draw(subject).polygon(silhouette, fill=255)
-    subject = subject.filter(ImageFilter.GaussianBlur(3))
-    edges = source.filter(ImageFilter.FIND_EDGES).convert("L")
+    # Keep the actual photo recognizable; all motion sits around its edge.
+    source = Image.open(OUT / "avatar-source.jpg").convert("RGB")
 
     base = Image.new("RGB", (W, 520), (10, 15, 23))
     d = ImageDraw.Draw(base)
@@ -101,45 +90,26 @@ def hero() -> None:
             d.ellipse((x + 182, 457, x + 186, 461), fill=(58, 68, 97))
     d.text((829, 501), "@kkaname", font=font(10, mono=True), fill=DIM)
 
-    # Sample the actual profile picture into tiny characters. The mask and the
-    # face/shirt palette preserve the right-facing silhouette in a dark card.
-    glyphs = []
-    char_map = ".,:;+=*#%@"
-    portrait_left, portrait_top, portrait_size = 549, 65, 328
-    for py in range(portrait_top, portrait_top + portrait_size, 8):
-        for px in range(portrait_left, portrait_left + portrait_size, 6):
-            sx = min(405, int((px - portrait_left) * 406 / portrait_size))
-            sy = min(405, int((py - portrait_top) * 406 / portrait_size))
-            if (px - 714) ** 2 + (py - 229) ** 2 > 150 ** 2:
-                continue
-            if subject.getpixel((sx, sy)) < 96:
-                continue
-            r, g, b = source.getpixel((sx, sy))
-            light = (0.22 * r + 0.72 * g + 0.06 * b) / 255
-            detail = edges.getpixel((sx, sy)) / 255
-            idx = min(9, max(1, round((1-light)*7 + detail*2)))
-            char = char_map[idx]
-            if sy > 229 and sx < 263:
-                color = (68, 125 + int(light*28), 151 + int(light*19))
-            elif sx > 169 and sy < 260 and sy > 102:
-                color = (122 + int(light*46), 104 + int(light*27), 107 + int(light*22))
-            else:
-                color = (81 + int(light*31), 91 + int(light*37), 120 + int(light*40))
-            glyphs.append((px, py, char, color))
-            d.text((px, py), char, font=font(8, mono=True), fill=color)
+    portrait_left, portrait_top, portrait_size = 558, 73, 312
+    photo = ImageOps.fit(source, (portrait_size, portrait_size),
+                         method=Image.Resampling.LANCZOS)
+    photo = ImageEnhance.Contrast(photo).enhance(1.08)
+    photo = ImageEnhance.Color(photo).enhance(0.93)
+    mask = Image.new("L", (portrait_size, portrait_size))
+    ImageDraw.Draw(mask).ellipse((1, 1, portrait_size-2, portrait_size-2), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(1.1))
+    base.paste(photo, (portrait_left, portrait_top), mask)
+    d = ImageDraw.Draw(base)
+    d.ellipse((portrait_left-2, portrait_top-2,
+               portrait_left+portrait_size+1, portrait_top+portrait_size+1),
+              outline=(74, 100, 156), width=2)
 
     frames = []
     for t in range(FRAMES):
         im = base.copy()
         draw = ImageDraw.Draw(im)
         phase = 2 * math.pi * t / FRAMES
-        # The image stays recognizable while a scan glints over the glyphs.
-        scan_x = portrait_left + (t * 13) % portrait_size
-        for px, py, char, color in glyphs:
-            if abs(px - scan_x) < 8 and (px + 3 * py) % 7 < 3:
-                draw.text((px, py), char, font=font(8, mono=True),
-                          fill=tuple(min(255, c + 70) for c in color))
-        for radius in (159, 170):
+        for radius in (163, 171):
             draw.ellipse((714-radius, 229-radius, 714+radius, 229+radius),
                          outline=(30, 42, 67), width=1)
         draw.arc((555, 70, 873, 388), start=200+t*4, end=265+t*4,
