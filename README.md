@@ -3,8 +3,8 @@
 <p><sub>WOW PROFILE · KKANAME · DEC 2026</sub></p>
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/identity.svg" />
-  <img src="./assets/identity.gif" width="100%" alt="Animated Ayush wordmark with orbiting signal; embedded systems, firmware, and systems" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/identity-still.png" />
+  <img src="./assets/identity.gif" width="100%" alt="Animated ASCII portrait of Ayush from his profile photo, beside a dotted ayush wordmark" />
 </picture>
 
 <p><strong>Product-minded developer</strong> · the public internet</p>

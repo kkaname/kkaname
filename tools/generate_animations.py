@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets"
@@ -59,41 +59,106 @@ def save_loop(name: str, frames: list[Image.Image]) -> None:
 
 
 def hero() -> None:
-    base = panel(360, "identity / living systems", "ayush / kkaname")
+    # A deliberate subject mask keeps the bright sea and sky out of the portrait.
+    source = Image.open(OUT / "avatar-source.jpg").convert("RGB").resize((406, 406))
+    subject = Image.new("L", source.size)
+    silhouette = [
+        (29, 406), (64, 341), (92, 288), (129, 244), (146, 213),
+        (114, 179), (96, 138), (96, 97), (110, 55), (137, 27),
+        (180, 13), (225, 14), (279, 36), (312, 75), (307, 107),
+        (292, 124), (294, 146), (307, 166), (291, 179),
+        (276, 190), (253, 214), (243, 250), (254, 406),
+    ]
+    ImageDraw.Draw(subject).polygon(silhouette, fill=255)
+    subject = subject.filter(ImageFilter.GaussianBlur(3))
+    edges = source.filter(ImageFilter.FIND_EDGES).convert("L")
+
+    base = Image.new("RGB", (W, 520), (10, 15, 23))
     d = ImageDraw.Draw(base)
-    d.text((48, 137), "EMBEDDED  /  FIRMWARE  /  SYSTEMS", font=font(14, mono=True), fill=BLUE)
-    d.text((48, 234), "and sharing the work in public.", font=font(22), fill=MUTED)
-    d.text((48, 319), "17 repos    0 stars    740 contributions    7 followers",
-           font=font(12, mono=True), fill=MUTED)
+    d.rounded_rectangle((1, 1, W - 2, 518), radius=22, fill=BG, outline=LINE, width=2)
+    d.text((38, 30), "LIVING IDENTITY  /  KKANAME", font=font(11, mono=True), fill=DIM)
+    d.text((807, 30), "@kkaname", font=font(10, mono=True), fill=DIM)
+    d.text((48, 121), "HELLO, WORLD. I'M", font=font(12, mono=True), fill=DIM)
+
+    # Stippled lowercase name, like the small character-based wordmark in the reference.
+    word = Image.new("L", (345, 92))
+    ImageDraw.Draw(word).text((0, -7), "ayush", font=font(69, bold=True), fill=255)
+    for y in range(4, 84, 4):
+        for x in range(3, 343, 4):
+            if word.getpixel((x, y)) > 100:
+                shade = (148, 156, 181) if (x * 13 + y * 7) % 17 < 5 else (191, 202, 223)
+                d.ellipse((48+x, 161+y, 49+x, 162+y), fill=shade)
+
+    d.text((48, 335), "C / SWIG / C++", font=font(17, mono=True), fill=INK)
+    d.text((48, 365), "On the public internet", font=font(12, mono=True), fill=MUTED)
+    d.line((38, 424, 882, 424), fill=LINE, width=1)
+    columns = [("REPOSITORIES", "17"), ("STARS", "0"), ("CONTRIBUTIONS", "740"), ("FOLLOWERS", "7")]
+    for i, (label, count) in enumerate(columns):
+        x = 40 + i * 218
+        d.text((x, 447), label, font=font(10, mono=True), fill=DIM)
+        d.text((x, 469), count, font=font(29, mono=True), fill=INK)
+        if i < 3:
+            d.ellipse((x + 182, 457, x + 186, 461), fill=(58, 68, 97))
+    d.text((829, 501), "@kkaname", font=font(10, mono=True), fill=DIM)
+
+    # Sample the actual profile picture into tiny characters. The mask and the
+    # face/shirt palette preserve the right-facing silhouette in a dark card.
+    glyphs = []
+    char_map = ".,:;+=*#%@"
+    portrait_left, portrait_top, portrait_size = 549, 65, 328
+    for py in range(portrait_top, portrait_top + portrait_size, 8):
+        for px in range(portrait_left, portrait_left + portrait_size, 6):
+            sx = min(405, int((px - portrait_left) * 406 / portrait_size))
+            sy = min(405, int((py - portrait_top) * 406 / portrait_size))
+            if (px - 714) ** 2 + (py - 229) ** 2 > 150 ** 2:
+                continue
+            if subject.getpixel((sx, sy)) < 96:
+                continue
+            r, g, b = source.getpixel((sx, sy))
+            light = (0.22 * r + 0.72 * g + 0.06 * b) / 255
+            detail = edges.getpixel((sx, sy)) / 255
+            idx = min(9, max(1, round((1-light)*7 + detail*2)))
+            char = char_map[idx]
+            if sy > 229 and sx < 263:
+                color = (68, 125 + int(light*28), 151 + int(light*19))
+            elif sx > 169 and sy < 260 and sy > 102:
+                color = (122 + int(light*46), 104 + int(light*27), 107 + int(light*22))
+            else:
+                color = (81 + int(light*31), 91 + int(light*37), 120 + int(light*40))
+            glyphs.append((px, py, char, color))
+            d.text((px, py), char, font=font(8, mono=True), fill=color)
+
     frames = []
     for t in range(FRAMES):
         im = base.copy()
         draw = ImageDraw.Draw(im)
         phase = 2 * math.pi * t / FRAMES
-        # Stepped extrusion makes the wordmark read like a moving 3D object.
-        for depth in range(8, 0, -1):
-            draw.text((49 + depth, 163 + depth // 2), "AYUSH",
-                      font=font(59, bold=True), fill=(20 + depth * 3, 36 + depth * 3, 78 + depth * 5))
-        glow = int(20 + 18 * (1 + math.sin(phase)) / 2)
-        draw.text((49, 163), "AYUSH", font=font(59, bold=True),
-                  fill=(193 + glow // 3, 209 + glow // 3, 238 + glow // 3))
-        # Terminal cursor, orbit, sweep and a gentle breathing signal.
-        if t % 10 < 6:
-            draw.rounded_rectangle((280, 215, 291, 223), radius=2, fill=BLUE)
-        for r in (79, 91):
-            draw.ellipse((730 - r, 208 - r, 730 + r, 208 + r), outline=(43, 60, 99), width=1)
-        draw.ellipse((668, 146, 792, 270), fill=(22, 34, 59), outline=(69, 91, 142), width=2)
-        draw.text((691, 182), "A Y", font=font(24, mono=True), fill=(105, 139, 209))
-        draw.text((692, 215), "< H >", font=font(24, mono=True), fill=BLUE)
-        for offset in (0, 2.4, 4.3):
-            a = phase + offset
-            x, y = 730 + 91 * math.cos(a), 208 + 91 * math.sin(a)
-            r = 3 if offset else 5
-            draw.ellipse((x-r, y-r, x+r, y+r), fill=BLUE if not offset else (76, 106, 181))
-        sx = 43 + (t * 20) % 515
-        draw.line((sx, 282, sx + 55, 282), fill=(68, 102, 187), width=2)
+        # The image stays recognizable while a scan glints over the glyphs.
+        scan_x = portrait_left + (t * 13) % portrait_size
+        for px, py, char, color in glyphs:
+            if abs(px - scan_x) < 8 and (px + 3 * py) % 7 < 3:
+                draw.text((px, py), char, font=font(8, mono=True),
+                          fill=tuple(min(255, c + 70) for c in color))
+        for radius in (159, 170):
+            draw.ellipse((714-radius, 229-radius, 714+radius, 229+radius),
+                         outline=(30, 42, 67), width=1)
+        draw.arc((555, 70, 873, 388), start=200+t*4, end=265+t*4,
+                 fill=(77, 104, 164), width=2)
+        draw.arc((544, 59, 884, 399), start=25-t*3, end=65-t*3,
+                 fill=(51, 70, 115), width=1)
+        for angle_shift in (0, 2.45, 4.8):
+            angle = phase + angle_shift
+            px = 714 + 165*math.cos(angle)
+            py = 229 + 165*math.sin(angle)
+            rr = 3 if angle_shift else 4
+            draw.ellipse((px-rr, py-rr, px+rr, py+rr),
+                         fill=(95, 131, 217) if not angle_shift else (48, 71, 128))
+        # A tiny moving reflection under the wordmark suggests a live signal.
+        sx = 48 + (t * 11) % 295
+        draw.line((sx, 284, sx + 35, 284), fill=(72, 98, 163), width=2)
         frames.append(im)
     save_loop("identity.gif", frames)
+    frames[0].save(OUT / "identity-still.png", optimize=True)
 
 
 def constellation() -> None:
