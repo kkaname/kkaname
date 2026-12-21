@@ -1,33 +1,72 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm ayush</h1>
-
-<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
-
-## 📌 About Me
-- 💡 <em><em>✏️ A sentence about you and what you do.</em></em>
-
-## 📊 GitHub Stats & Trophies
-<p align="center">
-  <!-- <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=kkaname"><img src="https://www.gitskins.com/api/section/stats?username=kkaname&theme=github-dark&mode=dark" alt="kkaname's GitHub Stats" width="49%" /></a> -->
-  <img src="https://streak-stats.demolab.com/?user=kkaname&theme=nightowl&hide_border=true&cache_seconds=86400" alt="kkaname's GitHub Streak"  />
-</p>
-
-<!-- <p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=kkaname&theme=github-dark&mode=dark" alt="Top Languages" />
-</p> -->
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=kkaname&theme=github-dark&mode=dark" alt="ayush's GitHub Trophies" />
-</p>
-<p align="center">
-  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=kkaname&theme=github-dark&mode=dark" alt="kkaname's Activity Graph" />
-</p>
-
-## 🔗 Connect with Me
-<p align="center"><a href="https://www.linkedin.com/in/your-handle" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIN" width="40" height="40" style="margin: 0 8px;"/></a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jyotirmaybiswas.workspace@gmail.com&amp;su=Connecting%20with%20ayush" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
-
 <div align="center">
-  <!---->
+
+<p><sub>WOW PROFILE · KKANAME · DEC 2026</sub></p>
+
+<img src="./assets/identity.svg" width="100%" alt="Ayush: embedded systems, firmware, and systems; 17 repositories, 740 contributions" />
+
+<p><strong>Product-minded developer</strong> · the public internet</p>
+<p>Building useful things and sharing the work in public.</p>
+<p><a href="https://github.com/kkaname">GitHub</a></p>
+
+<p>✦ ───────────────────────────── ✦</p>
+
 </div>
 
-<p align="center"><sub>ayush</sub></p>
+## Identity, with signal
 
-<p align="center"><sub>ayush  · <a href="https://www.gitskins.com/readme-generator?template=community-data-science-5h56">Data Science</a> template by <a href="https://www.gitskins.com/creators/Jyotirmay-ai">@Jyotirmay-ai</a> · generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=kkaname">GitSkins</a></sub></p>
+| | LIVE SIGNAL |
+| :--- | :--- |
+| Building useful things and sharing the work in public.<br><br>**Focus:** `C` · `SWIG` · `C++`<br><br><sub>Thoughtful collaboration, ambitious products, and useful open source.</sub> | **17** repos<br>**0** stars<br>**740** contributions<br>**7** followers |
+
+<div align="center"><p>✦ ───────────────────────────── ✦</p></div>
+
+## What moves the work
+
+<img src="./assets/focus.svg" width="100%" alt="Current focus: C, SWIG, and C++" />
+
+<p align="center"><sub>Positioning is useful when the proof is close behind it.</sub></p>
+
+<div align="center"><p>✦ ───────────────────────────── ✦</p></div>
+
+## The tools behind the signal
+
+<img src="./assets/stack.svg" width="100%" alt="Technology spectrum: C, SWIG, C++, Assembly, and Makefile" />
+
+<p align="center"><sub>C · SWIG · C++ · Assembly · Makefile · Linker Script · chosen for the work, not the trend</sub></p>
+
+<div align="center"><p>✦ ───────────────────────────── ✦</p></div>
+
+## Built, shipped, shared
+
+<img src="./assets/constellation.svg" width="100%" alt="Project constellation featuring microheap, atmega328p-baremetal-blinky, my_shell and chronos-rtos" />
+<img src="./assets/timeline.svg" width="100%" alt="Timeline of four featured repositories" />
+
+| [atmega328p-baremetal-blinky](https://github.com/kkaname/atmega328p-baremetal-blinky) | [microheap](https://github.com/kkaname/microheap) | [my_shell](https://github.com/kkaname/my_shell) | [chronos-rtos](https://github.com/kkaname/chronos-rtos) |
+| :--- | :--- | :--- | :--- |
+| A selected project from this public body of work.<br><br><sub>C · ⭐ 0</sub> | A selected project from this public body of work.<br><br><sub>C · ⭐ 0</sub> | This repository is where I build my own shell program from scratch in C.<br><br><sub>C · ⭐ 0</sub> | A selected project from this public body of work.<br><br><sub>Assembly · ⭐ 0</sub> |
+
+<div align="center"><p>✦ ───────────────────────────── ✦</p></div>
+
+## Momentum, made visible
+
+<img src="./assets/momentum.svg" width="100%" alt="Profile signal: 17 repositories, 0 stars, 740 contributions, 7 followers" />
+
+<div align="center"><p>✦ ───────────────────────────── ✦</p></div>
+
+## The trail behind the work
+
+<img src="./assets/trail.svg" width="100%" alt="Decorative blue contribution energy field" />
+
+<p align="center"><sub>0 day current streak · 137 active days (screenshot snapshot)</sub></p>
+
+<div align="center">
+<p>✦ ───────────────────────────── ✦</p>
+<p><sub>KEEP THE SIGNAL MOVING</sub></p>
+
+<h2>Make something worth noticing</h2>
+<p>I like working with people who care about craft, context, and shipping the useful version.</p>
+
+<img src="./assets/contact.svg" width="100%" alt="Open channel: GitHub @kkaname" />
+<p><a href="https://github.com/kkaname">GitHub</a></p>
+<p><sub>ayush · profile design recreated from your reference screenshots · figures captured December 2026</sub></p>
+</div>
