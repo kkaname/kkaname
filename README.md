@@ -2,7 +2,10 @@
 
 <p><sub>WOW PROFILE · KKANAME · DEC 2026</sub></p>
 
-<img src="./assets/identity.svg" width="100%" alt="Ayush: embedded systems, firmware, and systems; 17 repositories, 740 contributions" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/identity.svg" />
+  <img src="./assets/identity.gif" width="100%" alt="Animated Ayush wordmark with orbiting signal; embedded systems, firmware, and systems" />
+</picture>
 
 <p><strong>Product-minded developer</strong> · the public internet</p>
 <p>Building useful things and sharing the work in public.</p>
@@ -38,7 +41,10 @@
 
 ## Built, shipped, shared
 
-<img src="./assets/constellation.svg" width="100%" alt="Project constellation featuring microheap, atmega328p-baremetal-blinky, my_shell and chronos-rtos" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/constellation.svg" />
+  <img src="./assets/constellation.gif" width="100%" alt="Animated project constellation linking microheap, atmega328p-baremetal-blinky, my_shell and chronos-rtos" />
+</picture>
 <img src="./assets/timeline.svg" width="100%" alt="Timeline of four featured repositories" />
 
 | [atmega328p-baremetal-blinky](https://github.com/kkaname/atmega328p-baremetal-blinky) | [microheap](https://github.com/kkaname/microheap) | [my_shell](https://github.com/kkaname/my_shell) | [chronos-rtos](https://github.com/kkaname/chronos-rtos) |
@@ -55,7 +61,10 @@
 
 ## The trail behind the work
 
-<img src="./assets/trail.svg" width="100%" alt="Decorative blue contribution energy field" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/trail.svg" />
+  <img src="./assets/trail.gif" width="100%" alt="Decorative blue contribution energy field with a moving signal sweep" />
+</picture>
 
 <p align="center"><sub>0 day current streak · 137 active days (screenshot snapshot)</sub></p>
 
